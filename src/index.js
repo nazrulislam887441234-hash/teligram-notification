@@ -11,7 +11,6 @@ export default {
 
     }
 
-
     if (request.method !== "POST") {
 
       return jsonResponse(
@@ -24,12 +23,10 @@ export default {
 
     }
 
-
     try {
 
       const contentType =
         request.headers.get("content-type") || "";
-
 
       if (
         !contentType.includes(
@@ -47,10 +44,8 @@ export default {
 
       }
 
-
       const body =
         await request.json();
-
 
       if (
         body.type !==
@@ -66,7 +61,6 @@ export default {
         );
 
       }
-
 
       if (
         !body.uid ||
@@ -84,7 +78,6 @@ export default {
         );
 
       }
-
 
       const message = `
 🟠 GHOTI MARKET — নতুন Seller Account
@@ -119,10 +112,8 @@ ${new Date().toLocaleString(
 )}
 `;
 
-
       const telegramURL =
         `https://api.telegram.org/bot${env.TELEGRAM_BOT_TOKEN}/sendMessage`;
-
 
       const telegramResponse =
         await fetch(
@@ -151,10 +142,8 @@ ${new Date().toLocaleString(
           }
         );
 
-
       const result =
         await telegramResponse.json();
-
 
       if (
         !telegramResponse.ok ||
@@ -165,7 +154,6 @@ ${new Date().toLocaleString(
           "Telegram Error:",
           result
         );
-
 
         return jsonResponse(
           {
@@ -178,13 +166,11 @@ ${new Date().toLocaleString(
 
       }
 
-
       return jsonResponse({
         success:true,
         message:
           "Notification sent successfully."
       });
-
 
     } catch(error) {
 
@@ -192,7 +178,6 @@ ${new Date().toLocaleString(
         "Notification Worker Error:",
         error
       );
-
 
       return jsonResponse(
         {
@@ -209,13 +194,12 @@ ${new Date().toLocaleString(
 
 };
 
-
 function corsHeaders(){
 
   return {
 
     "Access-Control-Allow-Origin":
-      "https://seller.ghotimarket.com",
+      "*",
 
     "Access-Control-Allow-Methods":
       "POST, OPTIONS",
@@ -229,7 +213,6 @@ function corsHeaders(){
   };
 
 }
-
 
 function jsonResponse(
   data,
